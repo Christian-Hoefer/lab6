@@ -1,0 +1,213 @@
+:root {
+  --green: #00FF00;
+  --green-dim: #1f5f1f;
+  --blue: #173f73;
+  --gray: #b0b0b0;
+  --panel: rgba(17, 17, 17, 0.9);
+}
+
+body {
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: "Open Sans", Arial, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+
+h1, h2, h3 {
+  color: var(--green);
+  letter-spacing: 0.05em;
+}
+
+a { color: var(--green); }
+a:hover { color: #FFFFFF; }
+
+
+.hero {
+  text-align: center;
+  padding: 2.5rem 0 2rem;
+  border-bottom: 1px solid var(--green-dim);
+}
+.hero h1 { font-size: 2.75rem; margin-bottom: .25rem; }
+.hero .lead { color: var(--gray); font-size: 1.05rem; }
+.hero-small { padding: 1.75rem 0 1.5rem; }
+.hero-small h1 { font-size: 2.1rem; }
+
+
+.search-card {
+  background-color: var(--panel);
+  border: 1px solid var(--green-dim);
+  border-left: 4px solid var(--green);
+  border-radius: 4px;
+  text-align: left;
+}
+.search-card .card-title {
+  color: var(--green);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+.form-label {
+  font-family: "Courier New", monospace;
+  font-size: .85rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.form-control, .form-select {
+  background-color: #000000;
+  color: #FFFFFF;
+  border: 1px solid var(--green-dim);
+  border-radius: 4px;
+  font-family: "Courier New", monospace;
+}
+.form-control::placeholder { color: #6a6a6a; }
+.form-control:focus, .form-select:focus {
+  background-color: #000000;
+  color: #FFFFFF;
+  border-color: var(--green);
+  box-shadow: 0 0 0 .15rem rgba(0, 255, 0, .25);
+}
+
+
+.btn-accent {
+  background-color: transparent;
+  color: var(--green);
+  border: 1px solid var(--green-dim);
+  border-radius: 4px;
+  padding: 0.25rem 0.75rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+.btn-accent:hover, .btn-accent:focus {
+  background-color: var(--blue);
+  color: #FFFFFF;
+  border-color: var(--green-dim);
+}
+
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--green);
+  text-decoration: none;
+  border: 1px solid var(--green-dim);
+  border-radius: 4px;
+  padding: 0.25rem 0.75rem;
+  transition: background-color 0.3s, color 0.3s;
+}
+.back-link:hover {
+  background-color: var(--blue);
+  color: #FFFFFF;
+}
+
+.quote-card {
+  width: min(100%, 40rem);
+  margin: 0 auto 1.25rem;
+  background-color: var(--panel);
+  border-left: 4px solid var(--green);
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  text-align: left;
+}
+.quote-text {
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  margin-bottom: .5rem;
+}
+.quote-meta {
+  font-family: "Courier New", monospace;
+  color: var(--gray);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .75rem;
+}
+.quote-meta a { font-weight: 600; }
+.tag {
+  background-color: transparent;
+  color: var(--green);
+  border: 1px solid var(--green-dim);
+  font-weight: 400;
+}
+.likes { color: var(--gray); font-size: .9rem; }
+
+main.container { text-align: center; }
+
+.empty-msg {
+  color: var(--gray);
+  font-family: "Courier New", monospace;
+}
+
+
+.modal-content {
+  background-color: #000000;
+  border: 1px solid var(--green-dim);
+  border-left: 4px solid var(--green);
+  border-radius: 4px;
+}
+.modal-header, .modal-footer { border-color: var(--green-dim); }
+.modal-title { color: var(--green); letter-spacing: .05em; }
+.modal-footer .btn {
+  background-color: transparent;
+  color: var(--green);
+  border: 1px solid var(--green-dim);
+}
+.modal-footer .btn:hover { background-color: var(--blue); color: #FFFFFF; }
+
+.author-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.author-portrait {
+  width: 200px;
+  max-width: 100%;
+  max-height: 400px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.author-name { font-size: 1.6rem; }
+.author-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .25rem 1rem;
+  margin: 0;
+  font-family: "Courier New", monospace;
+}
+.author-facts dt { color: var(--green); font-weight: 400; }
+.author-facts dd { margin: 0; color: var(--gray); }
+.bio-heading {
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+.bio {
+  background-color: var(--panel);
+  border-left: 4px solid var(--green);
+  border-radius: 4px;
+  padding: 1rem;
+  font-family: "Courier New", monospace;
+  color: var(--gray);
+}
+
+.site-footer {
+  border-top: 1px solid var(--green-dim);
+  padding: 1.5rem 0;
+  font-size: 0.85rem;
+  color: var(--gray);
+  text-align: center;
+}
+.site-footer .container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+}
+.site-footer img { width: 120px; }
+.site-footer p { margin: 0; }
+
+.navbar-brand { color: var(--green); }
+.narrow { max-width: 44rem; margin: 0 auto; }

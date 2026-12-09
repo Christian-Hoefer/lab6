@@ -1,0 +1,33 @@
+<%- include("partials/header.ejs") %>
+
+<header class="hero">
+    <div class="container">
+        <h1>Famous Quotes Admin</h1>
+        <p class="lead">Add, update, and delete authors and quotes.</p>
+    </div>
+</header>
+
+<main class="container my-5">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card search-card h-100">
+                <div class="card-body">
+                    <h2 class="card-title">Authors</h2>
+                    <a href="/authors" class="btn btn-accent me-2">List Authors</a>
+                    <a href="/author/new" class="btn btn-accent">Add Author</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card search-card h-100">
+                <div class="card-body">
+                    <h2 class="card-title">Quotes</h2>
+                    <a href="/quotes" class="btn btn-accent me-2">List Quotes</a>
+                    <a href="/quote/new" class="btn btn-accent">Add Quote</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include("partials/footer.ejs") %>

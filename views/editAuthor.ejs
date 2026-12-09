@@ -1,0 +1,82 @@
+<%- include("partials/header.ejs") %>
+
+<header class="hero hero-small">
+    <div class="container"><h1>Update Author</h1></div>
+</header>
+
+<main class="container my-5">
+    <div class="card search-card narrow">
+        <div class="card-body">
+
+            <% if (authorInfo[0].portrait) { %>
+                <img src="<%= authorInfo[0].portrait %>" alt="Portrait of <%= authorInfo[0].firstName %> <%= authorInfo[0].lastName %>"
+                     class="author-portrait mb-3">
+            <% } %>
+
+            <form method="POST" action="/author/edit">
+                <input type="hidden" name="authorId" value="<%= authorInfo[0].authorId %>">
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="fName" class="form-label">First Name</label>
+                        <input type="text" id="fName" name="fName" class="form-control"
+                               value="<%= authorInfo[0].firstName %>" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="lName" class="form-label">Last Name</label>
+                        <input type="text" id="lName" name="lName" class="form-control"
+                               value="<%= authorInfo[0].lastName %>" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="dob" class="form-label">Date of Birth</label>
+                        <input type="date" id="dob" name="dob" class="form-control"
+                               value="<%= authorInfo[0].dobISO %>" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="dod" class="form-label">Date of Death</label>
+                        <input type="date" id="dod" name="dod" class="form-control"
+                               value="<%= authorInfo[0].dodISO %>">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="profession" class="form-label">Profession</label>
+                        <input type="text" id="profession" name="profession" class="form-control"
+                               value="<%= authorInfo[0].profession %>">
+                    </div>
+                    <div class="col-md-6">
+                        <label for="country" class="form-label">Country</label>
+                        <input type="text" id="country" name="country" class="form-control"
+                               value="<%= authorInfo[0].country %>">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label d-block">Sex</label>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="sexM" name="sex" value="M"
+                                   <% if (authorInfo[0].sex == "M") { %>checked<% } %>>
+                            <label class="form-check-label" for="sexM">Male</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" id="sexF" name="sex" value="F"
+                                   <% if (authorInfo[0].sex == "F") { %>checked<% } %>>
+                            <label class="form-check-label" for="sexF">Female</label>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <label for="portrait" class="form-label">Portrait URL</label>
+                        <input type="url" id="portrait" name="portrait" class="form-control"
+                               value="<%= authorInfo[0].portrait %>">
+                    </div>
+                    <div class="col-12">
+                        <label for="biography" class="form-label">Biography</label>
+                        <textarea id="biography" name="biography" class="form-control" rows="6"><%= authorInfo[0].biography %></textarea>
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-accent">Update Author</button>
+                        <a href="/authors" class="btn btn-outline-secondary ms-2">Cancel</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<%- include("partials/footer.ejs") %>

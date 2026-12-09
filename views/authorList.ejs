@@ -1,0 +1,33 @@
+<%- include("partials/header.ejs") %>
+
+<header class="hero hero-small">
+    <div class="container"><h1>Authors</h1></div>
+</header>
+
+<main class="container my-5">
+    <div class="card search-card narrow">
+        <div class="card-body">
+            <table class="table table-hover align-middle text-start mb-0">
+                <thead>
+                    <tr><th>Name</th><th class="text-end">Actions</th></tr>
+                </thead>
+                <tbody>
+                    <% for (let i = 0; i < authors.length; i++) { %>
+                        <tr>
+                            <td><%= authors[i].firstName %> <%= authors[i].lastName %></td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-accent"
+                                   href="/author/edit?authorId=<%= authors[i].authorId %>">Edit</a>
+                                <a class="btn btn-sm btn-outline-danger"
+                                   href="/author/delete?authorId=<%= authors[i].authorId %>"
+                                   onclick="return confirm('Delete this author and all their quotes?')">Delete</a>
+                            </td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+
+<%- include("partials/footer.ejs") %>

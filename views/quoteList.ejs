@@ -1,0 +1,28 @@
+<%- include("partials/header.ejs") %>
+
+<header class="hero hero-small">
+    <div class="container">
+        <h1>Quotes</h1>
+        <p class="lead mb-0"><%= quotes.length %> quote<%= quotes.length === 1 ? "" : "s" %></p>
+    </div>
+</header>
+
+<main class="container my-5">
+    <% for (let i = 0; i < quotes.length; i++) { %>
+        <blockquote class="quote-card">
+            <p class="quote-text">&ldquo;<%= quotes[i].quote %>&rdquo;</p>
+            <footer class="quote-meta">
+                &mdash; <em><%= quotes[i].firstName %> <%= quotes[i].lastName %></em>
+            </footer>
+            <div class="d-flex gap-2 mt-2">
+                <a class="btn btn-sm btn-accent"
+                   href="/quote/edit?quoteId=<%= quotes[i].quoteId %>">Edit</a>
+                <a class="btn btn-sm btn-outline-danger"
+                   href="/quote/delete?quoteId=<%= quotes[i].quoteId %>"
+                   onclick="return confirm('Delete this quote?')">Delete</a>
+            </div>
+        </blockquote>
+    <% } %>
+</main>
+
+<%- include("partials/footer.ejs") %>

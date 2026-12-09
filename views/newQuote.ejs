@@ -1,0 +1,54 @@
+<%- include("partials/header.ejs") %>
+
+<header class="hero hero-small">
+    <div class="container"><h1>Add New Quote</h1></div>
+</header>
+
+<main class="container my-5">
+    <div class="card search-card narrow">
+        <div class="card-body">
+
+            <% if (typeof message != "undefined") { %>
+                <div class="alert alert-success"><%= message %></div>
+            <% } %>
+
+            <form method="POST" action="/quote/new">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label for="quote" class="form-label">Quote</label>
+                        <textarea id="quote" name="quote" class="form-control" rows="4" required></textarea>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="authorId" class="form-label">Author</label>
+                        <select id="authorId" name="authorId" class="form-select">
+                            <% for (let i = 0; i < authors.length; i++) { %>
+                                <option value="<%= authors[i].authorId %>">
+                                    <%= authors[i].firstName %> <%= authors[i].lastName %>
+                                </option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="category" class="form-label">Category</label>
+                        <select id="category" name="category" class="form-select">
+                            <% for (let i = 0; i < categories.length; i++) { %>
+                                <option value="<%= categories[i].category %>">
+                                    <%= categories[i].category %>
+                                </option>
+                            <% } %>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="likes" class="form-label">Likes</label>
+                        <input type="number" id="likes" name="likes" class="form-control" min="0" value="0">
+                    </div>
+                    <div class="col-12">
+                        <button class="btn btn-accent">Add Quote</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<%- include("partials/footer.ejs") %>
